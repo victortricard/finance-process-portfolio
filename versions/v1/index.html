@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Victor Tricard’s personal finance and process operations portfolio. Three case studies on data integrity, exception handling and verified outcomes.">
+  <title>Victor Tricard | Finance &amp; Process Operations</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #202721; background: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 65rem; padding: clamp(1rem, 4vw, 3rem); font-size: 1.125rem; line-height: 1.55; overflow-wrap: anywhere; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.18; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+    h3 { font-size: 1.125rem; margin-bottom: .3rem; }
+    a { color: #23583f; text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #306847; outline-offset: 2px; }
+    .skip { position: absolute; left: .5rem; top: .5rem; padding: .4rem; background: white; transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    header { border-bottom: 1px solid #cdd5ce; padding-bottom: 1.55rem; }
+    header > * + * { margin-top: .35rem; }
+    .name, .links, .case-nav, .source { font-size: 1rem; }
+    .name { font-weight: 650; color: #476052; }
+    .links, .case-nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+    .links { margin-top: .7rem; }
+    .case-nav { padding: 1rem 0; border-bottom: 1px solid #dce0dc; }
+    article { padding: 1.65rem 0; border-bottom: 1px solid #cdd5ce; scroll-margin-top: .75rem; }
+    article > p { margin-top: .55rem; max-width: 79ch; }
+    figure { margin: 1.1rem 0; }
+    .frame { overflow: auto; border: 1px solid #d2dbd4; border-radius: .3rem; background: #fafcfb; padding: .7rem .25rem; }
+    .frame a { display: block; width: clamp(calc(var(--wide) * .82), 100%, var(--wide)); margin: 0 auto; cursor: zoom-in; }
+    .frame img { display: block; width: 100%; height: auto; }
+    .frame .compact { display: none; }
+    figcaption { margin-top: .3rem; color: #46564b; font-size: 1rem; }
+    .checks { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; }
+    .result { border-left: .18rem solid #69836e; padding-left: 1rem; }
+    .footnote { padding: 1.05rem 0; }
+    .footnote h2 { font-size: 1.15rem; margin-bottom: .3rem; }
+    .footnote p { color: #435046; max-width: 82ch; }
+    @media (max-width: 50rem) {
+      .frame .wide { display: none; }
+      .frame .compact { display: block; width: clamp(calc(var(--small) * .82), 100%, var(--small)); }
+      .checks { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#studies">Skip to case studies</a>
+<header>
+  <p class="name">Victor Tricard · Berlin</p>
+  <h1>Finance &amp; Process Operations</h1>
+  <p>I build personal workflows with AI coding assistants and verify changes against source records.</p>
+  <nav class="links" aria-label="Profile"><a href="https://www.linkedin.com/in/victor-tricard-893660300/">LinkedIn</a></nav>
+</header>
+<main id="studies" tabindex="-1">
+  <nav class="case-nav" aria-label="Case studies"><a href="#holdings">Holdings</a><a href="#bank-imports">Bank imports &amp; invoices</a><a href="#email">Email workflows</a></nav>
+  <article id="holdings">
+    <h2>Holdings and freshness monitoring</h2>
+    <p>My broker, exchanges and wallets update at different times. To value a position, I need to know when the account was read and how recent its price is.</p>
+    <figure>
+      <div class="frame" style="--wide:61.24rem; --small:24.32rem">
+        <a class="wide" href="diagrams/holdings-wide.svg" aria-label="Open full-size diagram for Holdings and freshness monitoring"><img src="diagrams/holdings-wide.svg" alt="Read-only feeds pass through a Python collector into SQLite. The Holdings API serves the dashboard and a separate, manually run freshness check."></a>
+        <a class="compact" href="diagrams/holdings-compact.svg" aria-label="Open full-size diagram for Holdings and freshness monitoring"><img src="diagrams/holdings-compact.svg" alt="Read-only feeds pass through a Python collector into SQLite. The Holdings API serves the dashboard and a separate, manually run freshness check."></a>
+      </div>
+      <figcaption>Open the diagram for a full-size view. <a class="source" href="diagrams/holdings.mmd" download>Mermaid source</a></figcaption>
+    </figure>
+    <div class="checks">
+      <section><h3>Integrity checks</h3><p>Holdings stores each observation by source, account and instrument. A missing price leaves the valuation unavailable. Net account value and leveraged exposure have separate fields. The monitoring pilot tracks balance and price timestamps independently and requires a successful, fresh reading before closing an incident.</p></section>
+      <section class="result"><h3>Verified result</h3><p>In a synthetic pilot test, the balance was 601 seconds old and its price was 10 seconds old. Only the balance exceeded its threshold (180 seconds for balances, 300 for prices). Repeated checks produced one incident report for that episode.</p></section>
+    </div>
+  </article>
+  <article id="bank-imports">
+    <h2>Bank imports and invoice review</h2>
+    <p>Two bank exports can cover the same transactions. After an interrupted import, I need to determine which entries have already reached the budget. I built an importer for Actual Budget and a separate document intake routine for ADMIN DROP.</p>
+    <figure>
+      <div class="frame" style="--wide:58.22rem; --small:21.92rem">
+        <a class="wide" href="diagrams/bank-imports-wide.svg" aria-label="Open full-size diagram for Bank imports and invoice review"><img src="diagrams/bank-imports-wide.svg" alt="The bank workflow checks the account and transaction IDs, backs up the budget, imports entries and verifies the outcome. The separate invoice workflow verifies the file fingerprint, classifies documents and routes exceptions to review."></a>
+        <a class="compact" href="diagrams/bank-imports-compact.svg" aria-label="Open full-size diagram for Bank imports and invoice review"><img src="diagrams/bank-imports-compact.svg" alt="The bank workflow checks the account and transaction IDs, backs up the budget, imports entries and verifies the outcome. The separate invoice workflow verifies the file fingerprint, classifies documents and routes exceptions to review."></a>
+      </div>
+      <figcaption>Open the diagram for a full-size view. <a class="source" href="diagrams/bank-imports.mmd" download>Mermaid source</a></figcaption>
+    </figure>
+    <div class="checks">
+      <section><h3>Integrity checks</h3><p>The importer locks the file snapshot, backs up the budget and uses stable transaction IDs across overlapping periods. An uncertain write pauses the watcher until its receipt can be checked. In ADMIN DROP, a fingerprint verifies the original document. Visual review caught an incorrect proposed amount on a cancelled invoice.</p></section>
+      <section class="result"><h3>Verified result</h3><p>One recovery added 6 transactions and skipped 280 duplicates. Replaying the same file added 0. An independent read confirmed that entries already in the budget were preserved.</p></section>
+    </div>
+  </article>
+  <article id="email">
+    <h2>Calendar changes and application replies</h2>
+    <p>A rescheduled invitation can create a second appointment. A reply from an employer can concern just one of two open applications. I use local AI extraction to propose changes and source checks to decide which record can be updated.</p>
+    <figure>
+      <div class="frame" style="--wide:55.55rem; --small:25.96rem">
+        <a class="wide" href="diagrams/email-wide.svg" aria-label="Open full-size diagram for Calendar changes and application replies"><img src="diagrams/email-wide.svg" alt="Saved mail feeds two workflows. Calendar changes require a time and event identity check. Application decisions require a matching role and supporting quote. Uncertain cases go to review."></a>
+        <a class="compact" href="diagrams/email-compact.svg" aria-label="Open full-size diagram for Calendar changes and application replies"><img src="diagrams/email-compact.svg" alt="Saved mail feeds two workflows. Calendar changes require a time and event identity check. Application decisions require a matching role and supporting quote. Uncertain cases go to review."></a>
+      </div>
+      <figcaption>Open the diagram for a full-size view. <a class="source" href="diagrams/email.mmd" download>Mermaid source</a></figcaption>
+    </figure>
+    <div class="checks">
+      <section><h3>Integrity checks</h3><p>The calendar workflow checks dates, time zone and, for invitation updates, event ID and version. It reads each write back by event ID. The tracker checks that the quote appears in the current message and matches the employer and role. Conflicting evidence goes to human review.</p></section>
+      <section class="result"><h3>Verified result</h3><p>A rescheduled interview produced 1 event at the revised time, with 0 actions left on replay. The calendar fix passed 83 tests. In a separate tracker case, a rejection changed only the relevant one of two applications at the same employer.</p></section>
+    </div>
+  </article>
+</main>
+<aside class="footnote" aria-label="Video walkthrough"><h2>Video walkthrough</h2><p>A 90-second walkthrough of the bank import recovery is planned.</p></aside>
+<footer class="footnote"><h2>Privacy &amp; Verification</h2><p>These personal systems process my own financial records and correspondence. The diagrams and examples are anonymised. Import and calendar outcomes refer to specific documented runs. The freshness example uses synthetic timestamps from the manual pilot.</p></footer>
+</body>
+</html>
