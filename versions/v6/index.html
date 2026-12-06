@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Victor Tricard — Operations, Process &amp; Automation. Five personal tools and workflows across multi-platform investments, Open Banking, calendars, and document intake.">
+  <title>Victor Tricard — Operations, Process &amp; Automation</title>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qLang = params.get('lang');
+        var savedLang = localStorage.getItem('vt-portfolio-lang');
+        var lang = (qLang === 'de' || qLang === 'en') ? qLang : ((savedLang === 'de' || savedLang === 'en') ? savedLang : 'en');
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.lang = lang;
+
+        var qTheme = params.get('theme');
+        var savedTheme = localStorage.getItem('vt-portfolio-theme');
+        var theme = (qTheme === 'dark' || qTheme === 'light') ? qTheme : ((savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Language visibility */
+    html[data-lang="en"] .t-de { display: none !important; }
+    html[data-lang="de"] .t-en { display: none !important; }
+
+    /* Default: Light — RME / German precision engineering */
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f5f4;
+      --paper: #ffffff;
+      --panel: #f9fafa;
+      --ink: #121615;
+      --ink-2: #39413e;
+      --ink-muted: #626c68;
+      --rule: #d9dedb;
+      --rule-strong: #adb5b0;
+      --accent: #0b4f8c;
+      --accent-soft: #eef4fa;
+      --accent-rule: #b8cfe4;
+      --status-ok: #1b6b46;
+      --top-rule: #121615;
+      --bezel-bg: #ecefed;
+      --bezel-border: #d2d8d4;
+      --canvas-bg: #ecefed;
+      --radius: 3px;
+      --max: 66rem;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Dark — Obsidian / Holdings aesthetic with the same calm precision */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #090b0a;
+      --paper: #111413;
+      --panel: #161b19;
+      --ink: #edf1ee;
+      --ink-2: #b4beb8;
+      --ink-muted: #808b85;
+      --rule: #232a27;
+      --rule-strong: #37423c;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.09);
+      --accent-rule: rgba(74, 222, 128, 0.28);
+      --status-ok: #4ade80;
+      --top-rule: #37423c;
+      --bezel-bg: #060807;
+      --bezel-border: #232a27;
+      --canvas-bg: #060807;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.985rem;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    h1, h2, h3, h4, p, figure, ul { margin: 0; }
+    a { color: inherit; }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: 0.75rem;
+      transform: translateY(-200%);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.45rem 0.75rem;
+      text-decoration: none;
+      border-radius: var(--radius);
+      z-index: 20;
+    }
+    .skip:focus { transform: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.7rem clamp(1rem, 3vw, 2rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: var(--ink-muted);
+    }
+
+    .brand strong {
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand .sep { color: var(--rule-strong); }
+
+    .top-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.15rem;
+    }
+
+    .top-links {
+      display: inline-flex;
+      gap: 1.05rem;
+      align-items: center;
+    }
+
+    .top-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Segmented precision switches (Lang + Theme) */
+    .seg-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-switch button {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.55rem;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .seg-switch button:hover { color: var(--ink); }
+
+    .seg-switch button[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--rule);
+      font-weight: 600;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(1.75rem, 3.8vw, 3.25rem) clamp(1rem, 3vw, 2rem) 4rem;
+    }
+
+    /* Hero */
+    header {
+      padding-bottom: 2.25rem;
+      border-bottom: 2px solid var(--top-rule);
+    }
+
+    .doc-label {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 650;
+      color: var(--ink);
+      max-width: 26ch;
+    }
+
+    .lead {
+      margin-top: 1rem;
+      font-size: clamp(1.02rem, 1.4vw, 1.12rem);
+      line-height: 1.62;
+      color: var(--ink-2);
+      max-width: 68ch;
+    }
+
+    /* Precision index strip */
+    .index-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-left: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .index-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      padding: 0.85rem 0.9rem;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      transition: background 0.12s ease;
+    }
+
+    .index-cell:hover { background: var(--accent-soft); }
+
+    .index-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .index-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .index-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.32;
+    }
+
+    /* Project sections */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .case {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--top-rule);
+      padding: clamp(1.35rem, 3vw, 2.15rem);
+      scroll-margin-top: 1.25rem;
+    }
+
+    .case-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .case-id { color: var(--accent); font-weight: 600; }
+
+    .case-status {
+      color: var(--status-ok);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .case-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--status-ok);
+      border-radius: 50%;
+    }
+
+    .case h2 {
+      font-size: clamp(1.32rem, 2.4vw, 1.72rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      font-weight: 630;
+      color: var(--ink);
+    }
+
+    .case-summary {
+      color: var(--ink-2);
+      font-size: 0.99rem;
+      max-width: 72ch;
+    }
+
+    /* 3-column narrative */
+    .story-grid {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .story-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .story-col + .story-col {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--rule);
+    }
+
+    .story-col h3 {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .story-col.outcome h3 { color: var(--accent); }
+
+    .story-col p {
+      font-size: 0.94rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .story-col p + p { margin-top: 0.35rem; }
+    .story-col strong { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      padding: 0.05rem 0.3rem;
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    /* Interface showcase */
+    .gallery {
+      margin-top: 1.6rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .gallery-head h3 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .gallery-head p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    .more-shots .shots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 0.85rem;
+    }
+
+    .shot {
+      background: var(--panel);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .shot a {
+      display: block;
+      cursor: zoom-in;
+      text-decoration: none;
+    }
+
+    .shot-bezel {
+      position: relative;
+      background: var(--bezel-bg);
+      padding: 0.45rem;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+    }
+
+    .shot-bezel img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--bezel-border);
+      transition: opacity 0.15s ease;
+    }
+
+    .shot-allocation .shot-bezel img,
+    .shot-mobile .shot-bezel img {
+      object-fit: contain;
+    }
+
+    .shot a:hover .shot-bezel img { opacity: 0.93; }
+
+    .zoom-hint {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      background: rgba(18, 22, 21, 0.86);
+      color: #eef1ef;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .shot figcaption {
+      padding: 0.75rem 0.95rem 0.85rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .shot figcaption strong {
+      display: block;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .shot figcaption span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Collapsible disclosures (More screenshots + Under the hood) */
+    details.more-shots {
+      margin-top: 1rem;
+    }
+
+    details.hood {
+      margin-top: 1.45rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 0.95rem;
+    }
+
+    details.more-shots summary,
+    details.hood summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+      user-select: none;
+    }
+
+    details.more-shots summary::-webkit-details-marker,
+    details.hood summary::-webkit-details-marker { display: none; }
+
+    details.more-shots summary:hover,
+    details.hood summary:hover { color: var(--accent); }
+
+    .chev {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    details[open] > summary .chev {
+      transform: rotate(90deg);
+      background: var(--accent-soft);
+      border-color: var(--accent-rule);
+    }
+
+    .hood-body {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+    }
+
+    .step {
+      flex: 1 1 0;
+      min-width: 9.5rem;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .step.guard {
+      background: var(--accent-soft);
+      border-color: var(--accent-rule);
+    }
+
+    .step-kicker {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .step.guard .step-kicker { color: var(--accent); font-weight: 600; }
+
+    .step strong {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .step span {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      color: var(--rule-strong);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      flex: none;
+      user-select: none;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 0.18rem 0.5rem;
+    }
+
+    /* Compact 5th project */
+    .case.compact {
+      border-top-width: 1px;
+      border-top-color: var(--rule-strong);
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+
+    .compact-grid {
+      margin-top: 1.1rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .compact-grid > div + div {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--rule);
+    }
+
+    .compact-grid p {
+      font-size: 0.94rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .compact-grid strong { color: var(--ink); font-weight: 600; }
+
+    /* Footer */
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--top-rule);
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 1.5rem 2.5rem;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    footer h2 {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+
+    footer p + p { margin-top: 0.5rem; }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      width: fit-content;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Lightbox */
+    dialog {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 0;
+      width: min(72rem, 96vw);
+      max-width: 96vw;
+      max-height: 92dvh;
+    }
+
+    dialog::backdrop { background: rgba(12, 16, 15, 0.76); }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      background: var(--panel);
+    }
+
+    .viewer-bar strong { font-size: 0.92rem; font-weight: 600; }
+
+    .viewer-tools { display: flex; gap: 0.35rem; }
+
+    .viewer-tools button {
+      font: inherit;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      min-width: 2.2rem;
+      height: 2.1rem;
+      padding-inline: 0.6rem;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .viewer-tools button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .viewer-tools button:disabled { opacity: 0.4; cursor: default; }
+
+    .viewer-canvas {
+      overflow: auto;
+      max-height: 78dvh;
+      padding: 1rem;
+      background: var(--canvas-bg);
+    }
+
+    .viewer-canvas img {
+      display: block;
+      margin: 0 auto;
+      height: auto;
+      border: 1px solid var(--bezel-border);
+    }
+
+    /* Responsive */
+    @media (max-width: 58rem) {
+      .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-grid { grid-template-columns: 1fr; gap: 1.15rem; }
+      .story-col + .story-col { padding-left: 0; padding-top: 1rem; border-left: 0; border-top: 1px solid var(--rule); }
+      .shots, .more-shots .shots { grid-template-columns: 1fr; }
+      .compact-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .compact-grid > div + div { padding-left: 0; padding-top: 1rem; border-left: 0; border-top: 1px solid var(--rule); }
+      footer { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 44rem) {
+      .flow { flex-direction: column; overflow-x: visible; }
+      .step { min-width: 0; }
+      .arrow { justify-content: center; transform: rotate(90deg); height: 1rem; }
+    }
+
+    @media (max-width: 34rem) {
+      .index-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      :root, :root[data-theme="dark"] {
+        color-scheme: light;
+        --bg: #fff; --paper: #fff; --panel: #f7f7f7;
+        --ink: #111; --ink-2: #222; --ink-muted: #555;
+        --rule: #ccc; --rule-strong: #999; --accent: #0b4f8c;
+        --top-rule: #111; --bezel-bg: #f5f5f5; --bezel-border: #ccc;
+      }
+      .skip, .index-grid, .controls, .zoom-hint, dialog { display: none !important; }
+      .wrap { padding: 0; }
+      .case { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#projects">
+    <span class="t-en">Skip to projects</span>
+    <span class="t-de">Direkt zu den Projekten</span>
+  </a>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">
+        <strong>Victor Tricard</strong>
+        <span class="sep">/</span>
+        <span>Berlin</span>
+        <span class="sep">/</span>
+        <span>FR · DE (C1) · EN</span>
+      </span>
+
+      <div class="top-right">
+        <nav class="top-links" aria-label="Contact links">
+          <a href="https://www.linkedin.com/in/victor-tricard-893660300/">LinkedIn</a>
+          <a href="mailto:victortricard@gmail.com">victortricard@gmail.com</a>
+        </nav>
+
+        <div class="controls">
+          <div class="seg-switch" role="group" aria-label="Language">
+            <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang-set="de" aria-pressed="false">DE</button>
+          </div>
+          <div class="seg-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-set="light" aria-pressed="true">
+              <span class="t-en">Light</span><span class="t-de">Hell</span>
+            </button>
+            <button type="button" data-theme-set="dark" aria-pressed="false">
+              <span class="t-en">Dark</span><span class="t-de">Dunkel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <p class="doc-label">
+        <span class="t-en">Selected Work · Systems &amp; Workflows</span>
+        <span class="t-de">Ausgewählte Projekte · Systeme &amp; Workflows</span>
+      </p>
+      <h1>
+        <span class="t-en">Operations, Process &amp; Automation</span>
+        <span class="t-de">Operations, Prozesse &amp; Automatisierung</span>
+      </h1>
+      <p class="lead t-en">
+        Five tools I built and run for my own day-to-day workflows—across investments, banking, calendars, and paperwork. Built with Python, n8n, APIs, and AI-assisted coding, with sensitive data kept local and results checked against the original records.
+      </p>
+      <p class="lead t-de">
+        Fünf Werkzeuge, die ich für meine eigenen täglichen Abläufe gebaut habe und selbst betreibe – für Investments, Banking, Kalender und Dokumente. Umgesetzt mit Python, n8n, APIs und KI-gestützter Entwicklung; sensible Daten bleiben lokal, und jedes Ergebnis wird gegen die Originalquellen geprüft.
+      </p>
+
+      <nav class="index-grid" aria-label="Projects">
+        <a class="index-cell" href="#holdings">
+          <span class="index-num">01</span>
+          <span class="index-name t-en">Portfolio Dashboard</span>
+          <span class="index-name t-de">Portfolio-Dashboard</span>
+          <span class="index-desc t-en">5 platforms · 24/7 VPS</span>
+          <span class="index-desc t-de">5 Plattformen · 24/7 VPS</span>
+        </a>
+        <a class="index-cell" href="#bank-imports">
+          <span class="index-num">02</span>
+          <span class="index-name t-en">Bank Sync &amp; Budget</span>
+          <span class="index-name t-de">Bank-Sync &amp; Budget</span>
+          <span class="index-desc t-en">Open Banking · ~50 rules</span>
+          <span class="index-desc t-de">Open Banking · ~50 Regeln</span>
+        </a>
+        <a class="index-cell" href="#email">
+          <span class="index-num">03</span>
+          <span class="index-name t-en">Email to Calendar</span>
+          <span class="index-name t-de">E-Mail → Kalender</span>
+          <span class="index-desc t-en">3 inboxes · local + masked AI</span>
+          <span class="index-desc t-de">3 Postfächer · lokal + maskiert</span>
+        </a>
+        <a class="index-cell" href="#mytimeapp">
+          <span class="index-num">04</span>
+          <span class="index-name t-en">Shift Screenshots</span>
+          <span class="index-name t-de">Schichtplan-Screenshots</span>
+          <span class="index-desc t-en">Closed app → Calendar</span>
+          <span class="index-desc t-de">Geschlossene App → Kalender</span>
+        </a>
+        <a class="index-cell" href="#invoices">
+          <span class="index-num">05</span>
+          <span class="index-name t-en">Paper &amp; Invoice Drop</span>
+          <span class="index-name t-de">Beleg- &amp; Post-Eingang</span>
+          <span class="index-desc t-en">Scans + SHA-256 archive</span>
+          <span class="index-desc t-de">Scans + SHA-256-Archiv</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="projects" tabindex="-1">
+
+      <!-- 01 · HOLDINGS -->
+      <article class="case" id="holdings">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-id">
+              <span class="t-en">01 / Multi-platform dashboard</span>
+              <span class="t-de">01 / Multi-Plattform-Dashboard</span>
+            </span>
+            <span class="case-status">
+              <span class="t-en">Running 24/7 on Linux VPS</span>
+              <span class="t-de">Läuft 24/7 auf Linux-VPS</span>
+            </span>
+          </div>
+          <h2>
+            <span class="t-en">One live dashboard for investments spread across 5 platforms</span>
+            <span class="t-de">Ein Live-Dashboard für Investments über 5 Plattformen hinweg</span>
+          </h2>
+          <p class="case-summary t-en">
+            A private web dashboard that pulls balances, open positions, charts, and exit levels from brokers, exchanges, and wallets onto a single page—accessible from desktop and Android.
+          </p>
+          <p class="case-summary t-de">
+            Ein privates Web-Dashboard, das Kontostände, offene Positionen, Charts und Exit-Levels von Broker, Börsen und Wallets auf einer Seite bündelt – abrufbar am PC und auf Android.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <section class="story-col">
+            <h3><span class="t-en">The problem</span><span class="t-de">Das Problem</span></h3>
+            <div class="t-en">
+              <p>My investments were scattered across a traditional broker (IBKR), centralized exchanges (OKX, Kraken), a Solana wallet, and a decentralized perpetuals exchange (Lighter, split across two wallets on a second computer).</p>
+              <p>Just checking my real total, a take-profit, or a liquidation level meant logging into five different interfaces and opening another PC.</p>
+            </div>
+            <div class="t-de">
+              <p>Meine Anlagen waren über einen klassischen Broker (IBKR), zentrale Börsen (OKX, Kraken), ein Solana-Wallet und eine dezentrale Derivate-Plattform (Lighter, verteilt auf zwei Wallets auf einem zweiten Rechner) verstreut.</p>
+              <p>Schon ein kurzer Blick auf den Gesamtwert, einen Take-Profit oder die Liquidationsschwelle bedeutete: fünf Oberflächen öffnen und den zweiten PC hochfahren.</p>
+            </div>
+          </section>
+
+          <section class="story-col">
+            <h3><span class="t-en">What I built</span><span class="t-de">Was ich gebaut habe</span></h3>
+            <div class="t-en">
+              <p>A private dashboard running 24/7 on a Linux VPS, reachable from my PC and phone over Tailscale. It reads all five platforms through read-only APIs and public addresses—no trading permissions, no private keys on the server.</p>
+              <p>Any new position appears automatically in the right format. Clicking an asset opens a TradingView-style chart with entry price, active TP/SL orders, funding, and estimated liquidation.</p>
+            </div>
+            <div class="t-de">
+              <p>Ein privates Dashboard auf einem Linux-VPS im Dauerbetrieb, erreichbar von PC und Smartphone über Tailscale. Alle fünf Plattformen werden ausschließlich lesend über Read-only-APIs oder öffentliche Adressen abgefragt – ohne Handelsrechte und ohne Private Keys auf dem Server.</p>
+              <p>Jede neue Position erscheint automatisch im passenden Format. Ein Klick öffnet einen Chart im TradingView-Stil mit Einstiegskurs, aktiven TP/SL-Orders, Funding und geschätzter Liquidation.</p>
+            </div>
+          </section>
+
+          <section class="story-col outcome">
+            <h3><span class="t-en">Where it paid off</span><span class="t-de">Konkretes Ergebnis</span></h3>
+            <div class="t-en">
+              <p><strong>No silent fake zeros:</strong> if a price feed is unavailable or a stock exchange is closed, the asset stays marked as dated or unavailable instead of distorting the portfolio total. Net account value and leveraged exposure always stay separate.</p>
+              <p><strong>Real fallback fix:</strong> when Yahoo Finance returned broken candles for a European stock, I wired in Euronext Paris official historical prices as fallback. Backups from the VPS are encrypted and verified via an isolated restore.</p>
+            </div>
+            <div class="t-de">
+              <p><strong>Keine stillen Fake-Nullen:</strong> Fällt ein Kursfeed aus oder ist eine Börse geschlossen, bleibt der Wert sichtbar datiert oder als nicht verfügbar markiert – statt die Gesamtsumme zu verfälschen. Netto-Kontowert und Hebel-Exposure bleiben strikt getrennt.</p>
+              <p><strong>Praxis-Fallback:</strong> Als Yahoo Finance fehlerhafte Kerzendaten für eine europäische Aktie lieferte, habe ich die offiziellen historischen Kurse von Euronext Paris als Fallback eingebunden. VPS-Backups laufen verschlüsselt und wurden isoliert rückgetestet.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="gallery" aria-labelledby="holdings-shots-title">
+          <div class="gallery-head">
+            <h3 id="holdings-shots-title">
+              <span class="t-en">Interface preview</span>
+              <span class="t-de">Ansicht der Oberfläche</span>
+            </h3>
+            <p>
+              <span class="t-en">Fictional sample data · adapts to Light/Dark theme · click any screen to zoom</span>
+              <span class="t-de">Fiktive Beispieldaten · passt sich an Hell/Dunkel an · Klick zum Vergrößern</span>
+            </p>
+          </div>
+          <div class="shots">
+            <figure class="shot shot-overview" data-title-en="Holdings — Portfolio overview (sample data)" data-title-de="Holdings — Portfolio-Übersicht (Beispieldaten)">
+              <a href="images/light/overview.png" data-shot="overview" data-view="screenshot" aria-label="Enlarge Portfolio overview screenshot">
+                <div class="shot-bezel">
+                  <img src="images/light/overview.png" width="1440" height="1342" loading="lazy" decoding="async" alt="Holdings overview dashboard showing portfolio history, four linked accounts, and six sample holdings.">
+                  <span class="zoom-hint">Zoom</span>
+                </div>
+              </a>
+              <figcaption>
+                <strong><span class="t-en">Portfolio overview</span><span class="t-de">Portfolio-Übersicht</span></strong>
+                <span class="t-en">Four sample accounts with visible gaps where readings are missing and automatic market logos for Lighter positions.</span>
+                <span class="t-de">Vier Beispielkonten mit sichtbaren Lücken bei fehlenden Messpunkten und automatischen Markt-Icons für Lighter-Positionen.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot shot-position" data-title-en="Holdings — Position detail (sample data)" data-title-de="Holdings — Positionsdetail (Beispieldaten)">
+              <a href="images/light/position.png" data-shot="position" data-view="screenshot" aria-label="Enlarge NVDA position detail screenshot">
+                <div class="shot-bezel">
+                  <img src="images/light/position.png" width="928" height="2473" loading="lazy" decoding="async" alt="NVDA position detail showing isolated margin, funding, and a 70-candle chart with entry and liquidation levels.">
+                  <span class="zoom-hint">Zoom</span>
+                </div>
+              </a>
+              <figcaption>
+                <strong><span class="t-en">Position detail</span><span class="t-de">Positionsdetail</span></strong>
+                <span class="t-en">Isolated margin, funding history, and candlestick chart with entry, mark, and estimated liquidation lines.</span>
+                <span class="t-de">Isolierte Margin, Funding-Verlauf sowie Kerzenchart mit Einstieg, Mark-Preis und geschätzter Liquidation.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <details class="more-shots">
+            <summary>
+              <span class="chev" aria-hidden="true">▸</span>
+              <span class="t-en">More views — accounts, allocation, stocks &amp; mobile</span>
+              <span class="t-de">Weitere Ansichten — Konten, Verteilung, Aktien &amp; Mobilansicht</span>
+            </summary>
+            <div class="shots">
+              <figure class="shot shot-accounts" data-title-en="Holdings — Accounts (sample data)" data-title-de="Holdings — Konten (Beispieldaten)">
+                <a href="images/light/accounts.png" data-shot="accounts" data-view="screenshot" aria-label="Enlarge Accounts screenshot">
+                  <div class="shot-bezel">
+                    <img src="images/light/accounts.png" width="1440" height="579" loading="lazy" decoding="async" alt="Four sample accounts and their net value breakdown.">
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </a>
+                <figcaption>
+                  <strong><span class="t-en">Accounts</span><span class="t-de">Konten</span></strong>
+                  <span class="t-en">Account balances and their shares of net portfolio value.</span>
+                  <span class="t-de">Kontostände und jeweiliger Anteil am Netto-Portfoliowert.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="shot shot-allocation" data-title-en="Holdings — Allocation by account (sample data)" data-title-de="Holdings — Verteilung nach Konto (Beispieldaten)">
+                <a href="images/light/allocation.png" data-shot="allocation" data-view="screenshot" aria-label="Enlarge Allocation by account screenshot">
+                  <div class="shot-bezel">
+                    <img src="images/light/allocation.png" width="536" height="483" loading="lazy" decoding="async" alt="Four-part allocation chart with account names, percentages, and values.">
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </a>
+                <figcaption>
+                  <strong><span class="t-en">Allocation by account</span><span class="t-de">Verteilung nach Konto</span></strong>
+                  <span class="t-en">Each share is calculated from net account value in euros.</span>
+                  <span class="t-de">Alle Anteile basieren auf dem jeweiligen Netto-Kontowert in Euro.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="shot shot-stocks" data-title-en="Holdings — Stock holdings (sample data)" data-title-de="Holdings — Aktienfilter (Beispieldaten)">
+                <a href="images/light/stocks.png" data-shot="stocks" data-view="screenshot" aria-label="Enlarge Stock holdings screenshot">
+                  <div class="shot-bezel">
+                    <img src="images/light/stocks.png" width="1440" height="511" loading="lazy" decoding="async" alt="Holdings filtered to brokerage stock positions.">
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </a>
+                <figcaption>
+                  <strong><span class="t-en">Stock holdings filter</span><span class="t-de">Aktienfilter</span></strong>
+                  <span class="t-en">Focused view of traditional brokerage positions alongside dated statement values.</span>
+                  <span class="t-de">Gefilterte Ansicht der Depot-Aktien inklusive datierter Auszugswerte.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="shot shot-mobile" data-title-en="Holdings — Mobile overview (sample data)" data-title-de="Holdings — Mobilansicht (Beispieldaten)">
+                <a href="images/light/mobile.png" data-shot="mobile" data-view="screenshot" aria-label="Enlarge Mobile overview screenshot">
+                  <div class="shot-bezel">
+                    <img src="images/light/mobile.png" width="390" height="844" loading="lazy" decoding="async" alt="Holdings overview displayed on mobile at 390px width.">
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </a>
+                <figcaption>
+                  <strong><span class="t-en">Mobile view (390 px)</span><span class="t-de">Mobilansicht (390 px)</span></strong>
+                  <span class="t-en">Same live dashboard accessed on Android over Tailscale when away from my desk.</span>
+                  <span class="t-de">Dasselbe Live-Dashboard unterwegs auf Android über Tailscale.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+
+        <details class="hood">
+          <summary>
+            <span class="chev" aria-hidden="true">▸</span>
+            <span class="t-en">Under the hood — data sources &amp; architecture</span>
+            <span class="t-de">Unter der Haube — Datenquellen &amp; Architektur</span>
+          </summary>
+          <div class="hood-body">
+            <div class="flow" role="list">
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">1 · Accounts</span><span class="t-de">1 · Konten</span></span>
+                <strong><span class="t-en">5 read-only sources</span><span class="t-de">5 Read-only-Quellen</span></strong>
+                <span class="t-en">OKX API, Kraken Spot &amp; Futures, IBKR Flex, Solana public RPC, Lighter (2 wallets)</span>
+                <span class="t-de">OKX API, Kraken Spot &amp; Futures, IBKR Flex, Solana Public RPC, Lighter (2 Wallets)</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">2 · Market data</span><span class="t-de">2 · Marktdaten</span></span>
+                <strong><span class="t-en">Prices &amp; candles</span><span class="t-de">Kurse &amp; Kerzen</span></strong>
+                <span class="t-en">Exchange feeds, CoinGecko, GeckoTerminal, Nasdaq, Yahoo fallback &amp; Euronext Paris</span>
+                <span class="t-de">Börsenfeeds, CoinGecko, GeckoTerminal, Nasdaq, Yahoo-Fallback &amp; Euronext Paris</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">3 · Server</span><span class="t-de">3 · Server</span></span>
+                <strong><span class="t-en">Python + SQLite on VPS</span><span class="t-de">Python + SQLite auf VPS</span></strong>
+                <span class="t-en">Continuous systemd collector storing real snapshots and historical observations</span>
+                <span class="t-de">Laufender systemd-Collector für reale Snapshots und historische Messpunkte</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step guard" role="listitem">
+                <span class="step-kicker"><span class="t-en">4 · Access &amp; safety</span><span class="t-de">4 · Zugriff &amp; Schutz</span></span>
+                <strong><span class="t-en">React UI over Tailscale</span><span class="t-de">React-UI über Tailscale</span></strong>
+                <span class="t-en">Private access on PC &amp; Android · encrypted backups pulled to PC</span>
+                <span class="t-de">Privater Zugriff auf PC &amp; Android · verschlüsselte Backups auf dem PC</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="tag">Python</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">React</span>
+              <span class="tag">Linux VPS (systemd)</span>
+              <span class="tag">Tailscale</span>
+              <span class="tag">Read-only APIs</span>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 02 · BANK SYNC & ACTUAL BUDGET -->
+      <article class="case" id="bank-imports">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-id">
+              <span class="t-en">02 / Open Banking &amp; reconciliation</span>
+              <span class="t-de">02 / Open Banking &amp; Kontenabgleich</span>
+            </span>
+            <span class="case-status">
+              <span class="t-en">Active · Daily Open Banking sync</span>
+              <span class="t-de">Aktiv · Täglicher Open-Banking-Abgleich</span>
+            </span>
+          </div>
+          <h2>
+            <span class="t-en">Automated bank sync and expense categorization without duplicates</span>
+            <span class="t-de">Automatische Banksynchronisation und Kategorisierung ohne Duplikate</span>
+          </h2>
+          <p class="case-summary t-en">
+            Replaced manual CSV downloads and an early custom accounting script with a self-hosted open-source budget engine linked directly to both of my banks.
+          </p>
+          <p class="case-summary t-de">
+            Manuelle CSV-Exporte und ein eigenes Buchhaltungs-Skript durch eine lokal betriebene Open-Source-Budgetlösung ersetzt – direkt angebunden an beide Bankkonten.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <section class="story-col">
+            <h3><span class="t-en">The problem</span><span class="t-de">Das Problem</span></h3>
+            <div class="t-en">
+              <p>I used to download bank CSVs manually and reconcile statements against invoices in spreadsheets, which always left room for calculation slips.</p>
+              <p>My first custom tool (<em>Compta Cockpit</em>) cut out those errors with rules, but maintaining a homegrown accounting interface for daily use quickly became more work than it saved.</p>
+            </div>
+            <div class="t-de">
+              <p>Früher habe ich Kontoauszüge manuell als CSV heruntergeladen und in Tabellen mit Rechnungen abgeglichen – fehleranfällig und zeitraubend.</p>
+              <p>Ein erstes eigenes Tool (<em>Compta Cockpit</em>) hat diese Rechenfehler über Regeln zwar beseitigt, aber die Pflege einer selbst gebauten Oberfläche war im Alltag auf Dauer zu schwerfällig.</p>
+            </div>
+          </section>
+
+          <section class="story-col">
+            <h3><span class="t-en">What I built</span><span class="t-de">Was ich gebaut habe</span></h3>
+            <div class="t-en">
+              <p>Instead of reinventing a full budgeting app, I adopted <strong>Actual Budget</strong> (self-hosted locally over HTTPS) and connected <strong>Sparkasse</strong> and <strong>Revolut</strong> directly through the European Open Banking API (<strong>Enable Banking</strong>).</p>
+              <p>I manage rules in a hybrid way: quick tweaks directly in the UI, and larger rule batches tested on a backup copy before touching the live budget.</p>
+            </div>
+            <div class="t-de">
+              <p>Statt das Rad neu zu erfinden, bin ich auf <strong>Actual Budget</strong> (lokal per HTTPS selbst gehostet) umgestiegen und habe <strong>Sparkasse</strong> und <strong>Revolut</strong> direkt über die europäische Open-Banking-Schnittstelle (<strong>Enable Banking</strong>) angebunden.</p>
+              <p>Die Regeln pflege ich hybrid: kleine Anpassungen direkt in der Oberfläche, größere Regelpakete per Skript vorab auf einer Backup-Kopie getestet, bevor sie ins Live-Budget gehen.</p>
+            </div>
+          </section>
+
+          <section class="story-col outcome">
+            <h3><span class="t-en">Where it paid off</span><span class="t-de">Konkretes Ergebnis</span></h3>
+            <div class="t-en">
+              <p><strong>Clean migration:</strong> switching from CSV imports to live bank sync matched <strong>235 existing transactions</strong> to their bank references with zero duplicates, reconciling the booked balance to the cent.</p>
+              <p><strong>No blind auto-guessing:</strong> ~50 rules now classify over <strong>96% of ~960 entries</strong> and link internal Sparkasse ↔ Revolut transfers—while generic PayPal auto-learning was turned off so ambiguous purchases stay in manual review. A filtered export also feeds investment transfers into Holdings without exposing personal spending.</p>
+            </div>
+            <div class="t-de">
+              <p><strong>Saubere Umstellung:</strong> Beim Wechsel von CSV auf Live-Sync wurden <strong>235 bestehende Buchungen</strong> ohne ein einziges Duplikat ihren Bankreferenzen zugeordnet – der gebuchte Kontostand stimmte auf den Cent genau.</p>
+              <p><strong>Keine blinde Automatik:</strong> Rund <strong>50 Regeln</strong> ordnen über <strong>96 % von ~960 Buchungen</strong> automatisch zu und verknüpfen interne Umbuchungen (Sparkasse ↔ Revolut). Das pauschale PayPal-Auto-Lernen habe ich bewusst abgeschaltet, damit unklare Zahlungen zur manuellen Prüfung bleiben. Ein gefilterter Export speist zudem die Investment-Überweisungen in Holdings ein – ohne private Konsumausgaben preiszugeben.</p>
+            </div>
+          </section>
+        </div>
+
+        <details class="hood">
+          <summary>
+            <span class="chev" aria-hidden="true">▸</span>
+            <span class="t-en">Under the hood — sync, rules &amp; safeguards</span>
+            <span class="t-de">Unter der Haube — Sync, Regeln &amp; Kontrollpunkte</span>
+          </summary>
+          <div class="hood-body">
+            <div class="flow" role="list">
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">1 · Banks</span><span class="t-de">1 · Banken</span></span>
+                <strong>Sparkasse + Revolut</strong>
+                <span class="t-en">Authorized via Enable Banking (PSD2) — bank credentials stay with the bank</span>
+                <span class="t-de">Freigabe über Enable Banking (PSD2) – Zugangsdaten bleiben bei der Bank</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">2 · Local server</span><span class="t-de">2 · Lokaler Server</span></span>
+                <strong>Actual Budget (HTTPS)</strong>
+                <span class="t-en">Node.js + SQLite running locally; 24h auto-sync with local TLS callback</span>
+                <span class="t-de">Node.js + SQLite lokal auf dem PC; 24-h-Abgleich mit lokalem TLS-Callback</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">3 · Classification</span><span class="t-de">3 · Zuordnung</span></span>
+                <strong><span class="t-en">~50 native rules</span><span class="t-de">~50 native Regeln</span></strong>
+                <span class="t-en">Recurring bills, groceries, rent &amp; linked internal transfers; batch changes tested on backup</span>
+                <span class="t-de">Fixkosten, Einkäufe, Miete &amp; interne Umbuchungen; größere Änderungen vorab auf Kopie getestet</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step guard" role="listitem">
+                <span class="step-kicker"><span class="t-en">4 · Review &amp; export</span><span class="t-de">4 · Prüfung &amp; Export</span></span>
+                <strong><span class="t-en">Exceptions + Holdings bridge</span><span class="t-de">Ausnahmen + Holdings-Brücke</span></strong>
+                <span class="t-en">Ambiguous items (e.g. PayPal) stay uncategorized · read-only investment flow export</span>
+                <span class="t-de">Unklare Fälle (z. B. PayPal) bleiben offen · Read-only-Export nur für Kapitalflüsse</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="tag">Actual Budget</span>
+              <span class="tag">Enable Banking (PSD2)</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Local HTTPS</span>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 03 · EMAIL TO GOOGLE CALENDAR -->
+      <article class="case" id="email">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-id">
+              <span class="t-en">03 / Email &amp; calendar automation</span>
+              <span class="t-de">03 / E-Mail- &amp; Kalenderautomatisierung</span>
+            </span>
+            <span class="case-status">
+              <span class="t-en">Active · Daily 09:00 scan</span>
+              <span class="t-de">Aktiv · Täglicher Scan um 09:00 Uhr</span>
+            </span>
+          </div>
+          <h2>
+            <span class="t-en">Turn appointment and travel emails from 3 inboxes into verified calendar events</span>
+            <span class="t-de">Termin- und Reise-E-Mails aus 3 Postfächern als geprüfte Kalendereinträge</span>
+          </h2>
+          <p class="case-summary t-en">
+            Scans two Gmail accounts and a Posteo mailbox every morning, keeps attachments and sensitive emails local, and updates Google Calendar only when dates and event IDs are proven.
+          </p>
+          <p class="case-summary t-de">
+            Prüft jeden Morgen zwei Gmail-Konten und ein Posteo-Postfach, hält Anhänge und sensible Mails lokal und schreibt erst dann in Google Kalender, wenn Datum, Zeitzone und Termin-ID eindeutig belegt sind.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <section class="story-col">
+            <h3><span class="t-en">The problem</span><span class="t-de">Das Problem</span></h3>
+            <div class="t-en">
+              <p>Travel bookings, interviews, and appointments arrived across three different email accounts (two Gmail + Posteo).</p>
+              <p>Entering everything by hand was easy to forget—and naive automation breaks fast when an interview gets rescheduled (creating duplicate events) or when an email only gives half the details.</p>
+            </div>
+            <div class="t-de">
+              <p>Reisebuchungen, Vorstellungsgespräche und Termine liefen über drei verschiedene E-Mail-Konten ein (zwei Gmail-Konten und Posteo).</p>
+              <p>Manuelles Eintragen geht leicht unter – gleichzeitig erzeugt eine naive Automatik schnell Duplikate bei Terminverschiebungen oder erfindet Zeiten bei unvollständigen Mails.</p>
+            </div>
+          </section>
+
+          <section class="story-col">
+            <h3><span class="t-en">What I built</span><span class="t-de">Was ich gebaut habe</span></h3>
+            <div class="t-en">
+              <p>A daily <strong>n8n + Python</strong> workflow with a privacy split: PDFs, images, and sensitive emails are parsed locally by <strong>NuExtract</strong> (LM Studio). Eligible text excerpts have names and personal details masked before cloud classification (<strong>Jev</strong>, with automatic daily spend guardrails).</p>
+              <p>AI never writes to the calendar directly. Deterministic Python checks dates, time zones, and invitation IDs, updates the existing event, and reads it back by ID to confirm.</p>
+            </div>
+            <div class="t-de">
+              <p>Ein täglicher <strong>n8n- und Python-Workflow</strong> mit sauberer Datenschutz-Trennung: PDFs, Bilder und sensible Nachrichten werden lokal durch <strong>NuExtract</strong> (LM Studio) ausgewertet. Für zulässige Textauszüge werden Namen und personenbezogene Daten vor der Cloud-Klassifikation (<strong>Jev</strong>, mit automatischem Tagesbudget-Limit) maskiert.</p>
+              <p>Die KI schreibt nie direkt in den Kalender. Deterministischer Python-Code prüft Datum, Zeitzone und Einladungs-ID, aktualisiert den passenden Eintrag und liest ihn per ID zur Bestätigung wieder zurück.</p>
+            </div>
+          </section>
+
+          <section class="story-col outcome">
+            <h3><span class="t-en">Where it paid off</span><span class="t-de">Konkretes Ergebnis</span></h3>
+            <div class="t-en">
+              <p><strong>Rescheduled interview:</strong> when an interview moved to a new slot, the workflow updated the existing entry to <strong>1 event at the new time</strong> and left zero pending actions on replay.</p>
+              <p><strong>Incomplete train ticket:</strong> on an SNCF booking whose times were only in the HTML version—with no arrival time—the workflow extracted the departures and deliberately routed the booking to review instead of inventing a duration.</p>
+            </div>
+            <div class="t-de">
+              <p><strong>Verschobenes Interview:</strong> Nach einer Terminverlegung aktualisierte der Workflow genau <strong>einen Kalendereintrag</strong> auf die neue Uhrzeit – ein erneuter Durchlauf löste null Änderungen aus.</p>
+              <p><strong>Unvollständiges Zugticket:</strong> Bei einer SNCF-Buchung standen die Abfahrtszeiten nur im HTML-Teil und ohne Ankunftszeit. Der Workflow übernahm die Abfahrten und leitete den Fall bewusst in die manuelle Prüfung weiter, statt eine Reisedauer zu erraten.</p>
+            </div>
+          </section>
+        </div>
+
+        <details class="hood">
+          <summary>
+            <span class="chev" aria-hidden="true">▸</span>
+            <span class="t-en">Under the hood — privacy split &amp; deterministic write</span>
+            <span class="t-de">Unter der Haube — Datenschutz-Trennung &amp; deterministischer Schreibvorgang</span>
+          </summary>
+          <div class="hood-body">
+            <div class="flow" role="list">
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">1 · Collect</span><span class="t-de">1 · Einsammeln</span></span>
+                <strong><span class="t-en">3 inboxes via n8n</span><span class="t-de">3 Postfächer über n8n</span></strong>
+                <span class="t-en">2 Gmail APIs + local Thunderbird copy of Posteo (plain text + HTML preserved)</span>
+                <span class="t-de">2 Gmail-APIs + lokale Thunderbird-Kopie von Posteo (Klartext &amp; HTML erhalten)</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">2 · Extract</span><span class="t-de">2 · Auswerten</span></span>
+                <strong><span class="t-en">Local NuExtract + Masked Jev</span><span class="t-de">Lokales NuExtract + maskiertes Jev</span></strong>
+                <span class="t-en">Attachments stay local; PII masked before any cloud call with spend guardrails</span>
+                <span class="t-de">Anhänge bleiben lokal; PII-Maskierung und Kostenlimit vor jedem Cloud-Aufruf</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step guard" role="listitem">
+                <span class="step-kicker"><span class="t-en">3 · Verify</span><span class="t-de">3 · Prüfen</span></span>
+                <strong><span class="t-en">Deterministic checks</span><span class="t-de">Deterministische Regeln</span></strong>
+                <span class="t-en">Checks dates, timezone &amp; ICS event ID/version; ambiguous cases go to review</span>
+                <span class="t-de">Prüft Datum, Zeitzone &amp; ICS-ID/Version; unklare Fälle gehen in die Prüfqueue</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">4 · Write</span><span class="t-de">4 · Schreiben</span></span>
+                <strong>Google Calendar API</strong>
+                <span class="t-en">Creates or updates the matched event, then reads it back by ID</span>
+                <span class="t-de">Erstellt oder aktualisiert den passenden Termin und liest ihn per ID zurück</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="tag">n8n</span>
+              <span class="tag">Python</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">NuExtract (LM Studio)</span>
+              <span class="tag">PII Masking</span>
+              <span class="tag">Google Calendar API</span>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 04 · MYTIMEAPP SCREENSHOTS TO GOOGLE CALENDAR -->
+      <article class="case" id="mytimeapp">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-id">
+              <span class="t-en">04 / Vision OCR to calendar</span>
+              <span class="t-de">04 / Lokale Vision-KI → Kalender</span>
+            </span>
+            <span class="case-status">
+              <span class="t-en">Active · Dropbox watcher</span>
+              <span class="t-de">Aktiv · Dropbox-Überwachung</span>
+            </span>
+          </div>
+          <h2>
+            <span class="t-en">Turn shift screenshots from a closed work app into Google Calendar events</span>
+            <span class="t-de">Schichtplan-Screenshots aus einer geschlossenen App automatisch im Google Kalender</span>
+          </h2>
+          <p class="case-summary t-en">
+            Every two weeks I drop screenshots of my work roster into Dropbox; local vision AI reads the shifts, Python checks durations and breaks, and the schedule lands in my calendar automatically.
+          </p>
+          <p class="case-summary t-de">
+            Alle zwei Wochen lege ich Screenshots meines Dienstplans in Dropbox ab; eine lokale Vision-KI liest die Schichten aus, Python prüft Dauer und Pausen, und die Termine landen automatisch im Kalender.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <section class="story-col">
+            <h3><span class="t-en">The problem</span><span class="t-de">Das Problem</span></h3>
+            <div class="t-en">
+              <p>My retail shift schedule is published every two weeks inside a closed Android app (<em>MyTimeApp</em>) with no export, no API, and no calendar sync.</p>
+              <p>Copying each shift manually into Google Calendar—and tracking credited working hours versus unpaid breaks—was repetitive and easy to mistype.</p>
+            </div>
+            <div class="t-de">
+              <p>Mein Dienstplan im Einzelhandel erscheint alle zwei Wochen in einer geschlossenen Android-App (<em>MyTimeApp</em>) – ohne Export, ohne API und ohne Kalender-Synchronisation.</p>
+              <p>Jede Schicht von Hand abzutippen und dabei die angerechnete Arbeitszeit gegenüber der unbezahlten Pause im Blick zu behalten, war eintönig und fehleranfällig.</p>
+            </div>
+          </section>
+
+          <section class="story-col">
+            <h3><span class="t-en">What I built</span><span class="t-de">Was ich gebaut habe</span></h3>
+            <div class="t-en">
+              <p>I simply take screenshots on my phone and send them to a Dropbox folder. An <strong>n8n + Python</strong> watcher checks the folder every minute, verifies file stability and SHA-256 hashes (so the same image is never processed twice), and hands it to <strong>NuExtract3 Vision</strong> running locally on my PC.</p>
+              <p>Python rules recalculate duration (including midnight crossings) and verify credited hours before n8n writes the shift and an all-day hours summary into Google Calendar.</p>
+            </div>
+            <div class="t-de">
+              <p>Ich mache einfach Screenshots am Smartphone und schicke sie in einen Dropbox-Ordner. Ein <strong>n8n- und Python-Watcher</strong> prüft den Ordner minütlich auf stabile Dateien und SHA-256-Prüfsummen (damit kein Bild doppelt läuft) und übergibt sie lokal an <strong>NuExtract3 Vision</strong> auf meinem PC.</p>
+              <p>Python-Regeln berechnen die Dauer (inkl. Nachtwechsel) neu und gleichen sie gegen die gutgeschriebenen Stunden ab, bevor n8n Schicht und Tages-Stundenmarker im Google Kalender einträgt.</p>
+            </div>
+          </section>
+
+          <section class="story-col outcome">
+            <h3><span class="t-en">Where it paid off</span><span class="t-de">Konkretes Ergebnis</span></h3>
+            <div class="t-en">
+              <p><strong>Real shift verified:</strong> from a single screenshot showing 14:30–21:00 (6h30 on site, 6h00 credited), the workflow computed the 30-minute break automatically, created the shift + 6h day marker, and produced zero writes on replay.</p>
+              <p><strong>Safe updates:</strong> updates check Google Calendar’s version tag (<code>ETag</code>) so a manual edit is never silently overwritten, and unreadable or contradictory screenshots go to review.</p>
+            </div>
+            <div class="t-de">
+              <p><strong>Reale Schicht geprüft:</strong> Aus einem Screenshot mit 14:30–21:00 Uhr (6 h 30 Anwesenheit, 6 h 00 angerechnet) berechnete der Workflow automatisch die 30-Minuten-Pause, legte Termin und 6-h-Tagesmarker an und schrieb beim zweiten Durchlauf nichts doppelt.</p>
+              <p><strong>Sichere Updates:</strong> Änderungen prüfen das Kalender-Versionstag (<code>ETag</code>), damit manuelle Korrekturen nie still überschrieben werden; unleserliche oder widersprüchliche Screenshots gehen in die Prüfung.</p>
+            </div>
+          </section>
+        </div>
+
+        <details class="hood">
+          <summary>
+            <span class="chev" aria-hidden="true">▸</span>
+            <span class="t-en">Under the hood — screenshot-to-calendar pipeline</span>
+            <span class="t-de">Unter der Haube — Screenshot-zu-Kalender-Pipeline</span>
+          </summary>
+          <div class="hood-body">
+            <div class="flow" role="list">
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">1 · Input</span><span class="t-de">1 · Eingang</span></span>
+                <strong>Screenshots → Dropbox</strong>
+                <span class="t-en">Watched every minute; file stability check + SHA-256 deduplication in SQLite</span>
+                <span class="t-de">Minütliche Prüfung; Dateistabilität &amp; SHA-256-Deduplizierung in SQLite</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">2 · Local Vision</span><span class="t-de">2 · Lokale Vision</span></span>
+                <strong>NuExtract3 Vision</strong>
+                <span class="t-en">Runs locally via LM Studio; reads week, day, start, end, credited hours &amp; break</span>
+                <span class="t-de">Läuft lokal in LM Studio; liest Woche, Tag, Beginn, Ende, Gutschrift &amp; Pause</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step guard" role="listitem">
+                <span class="step-kicker"><span class="t-en">3 · Validate</span><span class="t-de">3 · Prüfen</span></span>
+                <strong><span class="t-en">Python duration rules</span><span class="t-de">Python-Zeitregeln</span></strong>
+                <span class="t-en">Cross-checks start/end vs. credited time; flags contradictory or unreadable cards</span>
+                <span class="t-de">Prüft Zeitspanne gegen Gutschrift; markiert widersprüchliche oder unklare Karten</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">4 · Publish</span><span class="t-de">4 · Eintragen</span></span>
+                <strong>Google Calendar (ETag)</strong>
+                <span class="t-en">Writes shift + daily credited-hours marker, then reads back receipts</span>
+                <span class="t-de">Schreibt Schicht + Stundenmarker und bestätigt den Eintrag per Rücklesung</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="tag">n8n</span>
+              <span class="tag">Python</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">NuExtract3 Vision (Local)</span>
+              <span class="tag">Dropbox</span>
+              <span class="tag">Google Calendar API</span>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 05 · ADMIN / DROP (COMPACT) -->
+      <article class="case compact" id="invoices">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-id">
+              <span class="t-en">05 / Document intake (Compact)</span>
+              <span class="t-de">05 / Dokumenteneingang (Kompakt)</span>
+            </span>
+            <span class="case-status">
+              <span class="t-en">Active · Local intake + nightly backup</span>
+              <span class="t-de">Aktiv · Lokale Ablage + nächtliches Backup</span>
+            </span>
+          </div>
+          <h2>
+            <span class="t-en">Single drop folder turning paper mail and invoices into verified digital archives</span>
+            <span class="t-de">Ein zentraler Eingangsordner für Briefpost und Rechnungen als geprüfte digitale Ablage</span>
+          </h2>
+        </div>
+
+        <div class="compact-grid">
+          <div>
+            <p class="t-en">
+              <strong>The problem &amp; setup:</strong> In Germany, payslips and official letters still arrive on paper, while invoices pile up in <code>Downloads</code>. I scan paper mail straight into one intake folder (<code>ADMIN/DROP</code>), where local Python scripts and an AI routine extract metadata, check SHA-256 fingerprints to avoid duplicates or overwrites, file clear documents with a full origin-to-destination log, and keep everything searchable for my AI tools. A nightly Windows task backs up the archive automatically.
+            </p>
+            <p class="t-de">
+              <strong>Problem &amp; Lösung:</strong> Lohnabrechnungen und Behördenpost kommen in Deutschland oft noch auf Papier, während Rechnungen im <code>Downloads</code>-Ordner liegen bleiben. Ich scanne Papierpost direkt in einen zentralen Eingangsordner (<code>ADMIN/DROP</code>). Lokale Python-Skripte und eine KI-Routine lesen Metadaten aus, prüfen SHA-256-Prüfsummen gegen Duplikate und Überschreibungen, legen eindeutige Dokumente samt Herkunftsprotokoll ab und machen den gesamten Bestand durchsuchbar. Eine nächtliche Windows-Aufgabe sichert das Archiv automatisch.
+            </p>
+          </div>
+          <div>
+            <p class="t-en">
+              <strong>Where it paid off:</strong> On a real run, a <strong>cancelled invoice</strong> was moved intact (verified by SHA-256) but stopped at visual review because the extracted amount did not match—so it was never filed or booked as an expense. Already-archived invoices downloaded a second time are recognized and set aside automatically.
+            </p>
+            <p class="t-de">
+              <strong>Konkretes Ergebnis:</strong> In einem realen Durchlauf wurde eine <strong>stornierte Rechnung</strong> unverändert übernommen (SHA-256 bestätigt), aber bei der Sichtprüfung gestoppt, weil der erkannte Betrag nicht passte – sie wurde nie als Ausgabe abgelegt oder verbucht. Erneut heruntergeladene Rechnungen werden als bereits archiviert erkannt und automatisch aussortiert.
+            </p>
+          </div>
+        </div>
+
+        <details class="hood">
+          <summary>
+            <span class="chev" aria-hidden="true">▸</span>
+            <span class="t-en">Under the hood — intake &amp; integrity check</span>
+            <span class="t-de">Unter der Haube — Eingang &amp; Integritätsprüfung</span>
+          </summary>
+          <div class="hood-body">
+            <div class="flow" role="list">
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">1 · Intake</span><span class="t-de">1 · Eingang</span></span>
+                <strong><span class="t-en">Paper scans + Downloads</span><span class="t-de">Scans + Downloads</span></strong>
+                <span class="t-en">Everything enters through ADMIN/DROP without touching accounting</span>
+                <span class="t-de">Alles läuft über ADMIN/DROP – strikt getrennt von der Buchhaltung</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">2 · Fingerprint</span><span class="t-de">2 · Prüfsumme</span></span>
+                <strong><span class="t-en">SHA-256 check</span><span class="t-de">SHA-256-Prüfung</span></strong>
+                <span class="t-en">Detects exact duplicates and verifies original integrity after move</span>
+                <span class="t-de">Erkennt exakte Duplikate und bestätigt die Unversehrtheit des Originals</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step guard" role="listitem">
+                <span class="step-kicker"><span class="t-en">3 · Classify</span><span class="t-de">3 · Einordnen</span></span>
+                <strong><span class="t-en">Local PDF parse + review</span><span class="t-de">Lokale PDF-Prüfung + Review</span></strong>
+                <span class="t-en">Unclear scans or cancelled invoices stay in DROP for human review</span>
+                <span class="t-de">Unklare Scans oder Stornos bleiben zur manuellen Prüfung in DROP</span>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="step" role="listitem">
+                <span class="step-kicker"><span class="t-en">4 · Archive</span><span class="t-de">4 · Archiv</span></span>
+                <strong><span class="t-en">Filed + JSONL log</span><span class="t-de">Ablage + JSONL-Protokoll</span></strong>
+                <span class="t-en">Full trace saved; automated daily backup runs at 21:00</span>
+                <span class="t-de">Vollständiger Nachweis; tägliches Backup läuft automatisch um 21:00 Uhr</span>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="tag">Python</span>
+              <span class="tag">SHA-256</span>
+              <span class="tag">Local PDF Extraction</span>
+              <span class="tag">JSONL Audit Log</span>
+              <span class="tag">Windows Task Scheduler</span>
+            </div>
+          </div>
+        </details>
+      </article>
+    </main>
+
+    <footer>
+      <div>
+        <h2>
+          <span class="t-en">Notes on how these were built</span>
+          <span class="t-de">Hinweise zur Umsetzung</span>
+        </h2>
+        <div class="t-en">
+          <p>These are personal systems running on my own accounts, schedules, and correspondence. All examples are anonymised, and the Holdings screenshots use fictional sample balances and positions.</p>
+          <p>I use AI-assisted coding (ChatGPT / Codex) to build and iterate quickly, while defining the scope, edge-case rules, and verifying every output against the real source platforms. Financial API keys are strictly read-only, and sensitive emails and documents stay local.</p>
+        </div>
+        <div class="t-de">
+          <p>Alle gezeigten Systeme betreibe ich im eigenen Alltag für meine Konten, Termine und Unterlagen. Sämtliche Beispiele sind anonymisiert; die Holdings-Screenshots zeigen fiktive Beispieldaten.</p>
+          <p>Für eine schnelle Umsetzung nutze ich KI-gestützte Entwicklung (ChatGPT / Codex), lege dabei Anforderungen und Sonderfall-Regeln selbst fest und prüfe jedes Ergebnis gegen die realen Quellplattformen. Finanz-APIs laufen strikt im Read-only-Modus, sensible E-Mails und Dokumente bleiben lokal.</p>
+        </div>
+      </div>
+      <div>
+        <h2><span class="t-en">Contact</span><span class="t-de">Kontakt</span></h2>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/victor-tricard-893660300/">LinkedIn — Victor Tricard</a>
+          <a href="mailto:victortricard@gmail.com">victortricard@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <strong id="viewer-title"></strong>
+      <div class="viewer-tools">
+        <button type="button" data-step="-1" aria-label="Zoom out">−</button>
+        <button type="button" data-step="1" aria-label="Zoom in">+</button>
+        <button type="button" data-close autofocus>
+          <span class="t-en">Close</span><span class="t-de">Schließen</span>
+        </button>
+      </div>
+    </div>
+    <div class="viewer-canvas" tabindex="0" role="region" aria-label="Scrollable preview">
+      <img alt="">
+    </div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+
+    // Language toggle (EN / DE + ?lang=de support)
+    const langBtns = document.querySelectorAll('[data-lang-set]');
+    const titles = {
+      en: 'Victor Tricard — Operations, Process & Automation',
+      de: 'Victor Tricard — Operations, Prozesse & Automatisierung'
+    };
+
+    function applyLang(lang, persist) {
+      const next = lang === 'de' ? 'de' : 'en';
+      root.setAttribute('data-lang', next);
+      root.lang = next;
+      document.title = titles[next];
+      langBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.langSet === next));
+      });
+      if (persist) {
+        try { localStorage.setItem('vt-portfolio-lang', next); } catch (e) {}
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', next);
+          window.history.replaceState({}, '', url);
+        } catch (e) {}
+      }
+    }
+
+    applyLang(root.getAttribute('data-lang') || 'en', false);
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.langSet, true));
+    });
+
+    // Theme toggle (Light RME default / Dark Obsidian + adaptive Holdings screenshots)
+    const themeBtns = document.querySelectorAll('[data-theme-set]');
+
+    function applyTheme(theme, persist) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      themeBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === next));
+      });
+      for (const link of document.querySelectorAll('[data-shot]')) {
+        const path = 'images/' + next + '/' + link.dataset.shot + '.png';
+        link.setAttribute('href', path);
+        link.querySelector('img').setAttribute('src', path);
+      }
+      if (persist) {
+        try { localStorage.setItem('vt-portfolio-theme', next); } catch (e) {}
+      }
+    }
+
+    applyTheme(root.getAttribute('data-theme') || 'light', false);
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet, true));
+    });
+
+    // Screenshot lightbox
+    const viewer = document.querySelector('dialog');
+    const canvas = viewer.querySelector('.viewer-canvas');
+    const picture = canvas.querySelector('img');
+    const smaller = viewer.querySelector('[data-step="-1"]');
+    const larger = viewer.querySelector('[data-step="1"]');
+    let levels = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    let level = 1;
+    let baseWidth = 0;
+
+    function resize() {
+      picture.style.width = Math.round(baseWidth * levels[level]) + 'px';
+      smaller.disabled = level === 0;
+      larger.disabled = level === levels.length - 1;
+    }
+
+    for (const btn of [smaller, larger]) {
+      btn.addEventListener('click', () => {
+        const x = (canvas.scrollLeft + canvas.clientWidth / 2) / Math.max(canvas.scrollWidth, 1);
+        const y = (canvas.scrollTop + canvas.clientHeight / 2) / Math.max(canvas.scrollHeight, 1);
+        level = Math.min(levels.length - 1, Math.max(0, level + Number(btn.dataset.step)));
+        resize();
+        canvas.scrollLeft = x * canvas.scrollWidth - canvas.clientWidth / 2;
+        canvas.scrollTop = y * canvas.scrollHeight - canvas.clientHeight / 2;
+      });
+    }
+
+    if (typeof viewer.showModal === 'function') {
+      for (const link of document.querySelectorAll('[data-view="screenshot"]')) {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          const figure = link.closest('figure');
+          const img = link.querySelector('img');
+          const currentLang = root.getAttribute('data-lang') || 'en';
+          viewer.querySelector('#viewer-title').textContent =
+            figure.dataset[currentLang === 'de' ? 'titleDe' : 'titleEn'] || 'Preview';
+          picture.src = link.getAttribute('href');
+          picture.alt = img.alt;
+          viewer.showModal();
+          baseWidth = Number(img.getAttribute('width')) || 1440;
+          const room = Math.max(canvas.clientWidth - 32, 320);
+          const fit = Math.min(room / baseWidth, 1);
+          levels = [fit, ...[0.5, 0.75, 1, 1.25, 1.5, 2].filter(s => s > fit + 0.05)];
+          level = 0;
+          resize();
+          canvas.scrollLeft = 0;
+          canvas.scrollTop = 0;
+        });
+      }
+      viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+      });
+    }
+  </script>
+</body>
+</html>
